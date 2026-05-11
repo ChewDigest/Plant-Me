@@ -1,0 +1,80 @@
+import React, { useMemo, useState } from "react";
+              <Plus className="w-5 h-5" /> Add a Plant
+            </h2>
+
+            <div className="grid md:grid-cols-3 gap-4">
+              <Input
+                placeholder="Plant name"
+                value={newPlant.name}
+                onChange={(e) =>
+                  setNewPlant({ ...newPlant, name: e.target.value })
+                }
+              />
+              <Input
+                placeholder="Base watering interval (days)"
+                type="number"
+                value={newPlant.baseDays}
+                onChange={(e) =>
+                  setNewPlant({ ...newPlant, baseDays: e.target.value })
+                }
+              />
+              <Input
+                placeholder="Sunlight needs"
+                value={newPlant.sunlight}
+                onChange={(e) =>
+                  setNewPlant({ ...newPlant, sunlight: e.target.value })
+                }
+              />
+            </div>
+
+            <Button onClick={addPlant} className="rounded-xl">
+              Save Plant
+            </Button>
+          </CardContent>
+        </Card>
+
+        <div className="grid gap-4">
+          {plantData.map((plant) => (
+            <Card key={plant.id} className="rounded-2xl shadow-sm">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex justify-between items-start gap-4">
+                  <div>
+                    <h3 className="text-lg font-semibold flex items-center gap-2">
+                      <Leaf className="w-5 h-5" /> {plant.name}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      Sunlight: {plant.sunlight}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      Water every ~{plant.recommendedDays} days
+                    </p>
+                  </div>
+
+                  {plant.needsWater ? (
+                    <Button
+                      onClick={() => markWatered(plant.id)}
+                      className="rounded-xl"
+                    >
+                      <Droplets className="w-4 h-4 mr-2" /> Watered Today
+                    </Button>
+                  ) : (
+                    <div className="flex items-center gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4" /> On Track
+                    </div>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-sm">
+                    {plant.daysSince} days since last watered
+                  </div>
+                  <Progress value={plant.progress} />
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
